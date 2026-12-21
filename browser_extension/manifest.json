@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Phishing SOC Monitor",
+  "version": "1.0.0",
+  "description": "Checks the URLs you navigate to against your Phishing SOC backend. Sends only scheme, host and path; never reads page content unless you click 'Analyse page'.",
+  "permissions": [
+    "storage",
+    "webNavigation",
+    "notifications",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Phishing SOC Monitor"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "icons": {
+    "48": "icon.png"
+  }
+}

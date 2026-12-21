@@ -1,0 +1,1 @@
+App.renderNav('index.html');

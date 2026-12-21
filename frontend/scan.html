@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scan · PhishGuard</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><div class="shell"><aside id="side" class="side"></aside><div class="main"><header id="top" class="topbar"></header>
+<main class="page">
+<form id="scan-form" class="tile cmd" novalidate>
+  <div class="cmdbar"><i data-icon="scan" data-size="22"></i><input id="url" type="text" inputmode="url" placeholder="https://example.com/login" autocomplete="off" spellcheck="false" maxlength="2048" required><button class="btn primary" id="scan-btn" type="submit">Analyse</button></div>
+  <div class="row" style="margin-top:.9rem"><div class="seg"><label><input type="radio" name="mode" value="url" checked>URL</label><label><input type="radio" name="mode" value="page">Page HTML</label></div></div>
+  <div id="page-input" class="hidden"><label for="html">Page HTML</label><textarea id="html" placeholder="Paste page source…"></textarea><input type="file" id="html-file" accept=".html,.htm,text/html" style="margin-top:.5rem"><div class="notice warn small">Parsed on the server, not stored.</div></div>
+  <div id="scan-error" class="notice err hidden" role="alert"></div>
+</form>
+<section id="result" style="margin-top:1rem"></section>
+<h2 style="margin:1.8rem 0 .8rem">Recent</h2><div id="recent" class="chips"></div>
+</main></div></div>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/vendor/plotly.min.js"></script><script src="js/scan.js"></script>
+</body></html>

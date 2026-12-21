@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · PhishGuard</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="pub">
+<nav id="pnav" class="pnav"></nav>
+<main class="authpage"><div class="radar" aria-hidden="true"><div class="rg"></div><div class="rr r1"></div><div class="rr r2"></div><div class="rr r3"></div><div class="rr r4"></div><div class="sw"></div>
+<span class="bl" style="top:27%;left:66%"></span><span class="bl" style="top:64%;left:30%;animation-delay:1s"></span><span class="bl" style="top:58%;left:74%;animation-delay:2s"></span></div>
+  <div class="authcard reveal"><div class="logo"><i data-icon="shield-check" data-size="28"></i></div><h1>Sign in</h1>
+    <form id="login-form" autocomplete="on" novalidate>
+      <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+      <div id="login-error" class="notice err hidden" role="alert"></div>
+      <button class="btn primary lg" id="login-btn" type="submit" style="width:100%;margin-top:1.2rem">Sign in</button>
+    </form><p class="small faint" id="backend-status" style="margin:1rem 0 0"></p></div>
+</main>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/login.js"></script>
+</body></html>

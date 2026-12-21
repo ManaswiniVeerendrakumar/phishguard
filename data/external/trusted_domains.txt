@@ -1,0 +1,24 @@
+# Analyst-managed list of exact hostnames whose *URL-only ML signal* is suppressed (one host per line, '#' = comment).
+# Why: the PhiUSIIL legitimate class only contains root URLs of the form https://www.<domain>, so the URL-only
+# model mislabels many genuine sites (e.g. https://github.com/<user>). A match here removes ONLY the ML points;
+# threat-intelligence evidence and webpage indicators still count in full. Only exact hosts match (no subdomain wildcards).
+google.com
+www.google.com
+accounts.google.com
+mail.google.com
+www.microsoft.com
+login.microsoftonline.com
+www.apple.com
+www.amazon.com
+www.amazon.in
+www.wikipedia.org
+en.wikipedia.org
+github.com
+www.github.com
+www.linkedin.com
+www.facebook.com
+www.paypal.com
+www.python.org
+docs.python.org
+www.anthropic.com
+claude.ai

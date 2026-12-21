@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="styles.css"><title>Phishing SOC Monitor</title></head>
+<body>
+<header><span class="dot"></span><b>Phishing SOC Monitor</b></header>
+<section id="auth" class="hidden">
+  <p class="muted">Sign in to your Phishing SOC backend.</p>
+  <input id="email" type="email" placeholder="Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <button id="login" class="primary">Sign in</button><p id="auth-msg" class="msg"></p>
+</section>
+<section id="main" class="hidden">
+  <label class="toggle"><input type="checkbox" id="monitoring"><span><b>Monitor navigation</b><br><small id="mon-state">Off - no URLs are being sent.</small></span></label>
+  <div id="status" class="status hidden"></div>
+  <div class="row"><button id="check">Check this page (URL only)</button></div>
+  <div class="row"><button id="analyse">Analyse page content…</button></div>
+  <div id="consent" class="consent hidden"><p>This measures indicators (forms, password fields, links…) <b>inside your browser</b> and sends only those numbers - not the page HTML - to your backend.</p>
+    <button id="consent-yes" class="primary">Analyse this page</button> <button id="consent-no">Cancel</button></div>
+  <div id="result" class="result hidden"></div>
+  <h4>Recent warnings <button id="clear-alerts" class="link">clear</button></h4><ul id="alerts" class="alerts"></ul>
+  <details><summary>Settings</summary>
+    <label>Backend URL</label><input id="backend" type="url" placeholder="http://127.0.0.1:8000">
+    <label class="inline"><input type="checkbox" id="strip"> Strip query strings before sending (recommended)</label>
+    <label class="inline"><input type="checkbox" id="notify"> Show notifications for High / Critical</label>
+    <label>Never check these hosts (one per line)</label><textarea id="allow" rows="3" placeholder="intranet.example.com"></textarea>
+    <button id="save">Save settings</button> <button id="logout" class="link">Sign out</button><p id="set-msg" class="msg"></p></details>
+  <p class="privacy"><small>Privacy: when monitoring is on, only scheme + host + path of top-level navigations is sent. Internal addresses are never sent. No history is stored; only the last warnings are kept locally.</small></p>
+</section>
+<script src="shared.js"></script><script src="popup.js"></script>
+</body></html>

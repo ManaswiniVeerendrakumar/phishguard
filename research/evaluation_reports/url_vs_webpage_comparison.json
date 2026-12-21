@@ -1,0 +1,20 @@
+{
+  "url": {
+    "selected_model": "RandomForest",
+    "accuracy": 0.9972389289612807,
+    "f1_phishing": 0.9967357473620284,
+    "roc_auc": 0.9989019177637233,
+    "pr_auc_phishing": 0.9991295250721157,
+    "false_positive_rate": 0.0009657170449058426,
+    "false_negative_rate": 0.005202545711688049
+  },
+  "webpage": {
+    "selected_model": "XGBoost",
+    "accuracy": 0.9998929817426853,
+    "f1_phishing": 0.9998737086711627,
+    "roc_auc": 0.999998525387962,
+    "pr_auc_phishing": 0.9999980335259266,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0002525507627033034
+  }
+}

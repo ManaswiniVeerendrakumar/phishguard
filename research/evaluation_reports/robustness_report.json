@@ -1,0 +1,54 @@
+{
+  "url": {
+    "n": 3000,
+    "stressors": {
+      "https_flag_flip": {
+        "prediction_flip_rate": 0.7166666666666667,
+        "phishing_rate_before": 0.43066666666666664,
+        "phishing_rate_after": 0.8526666666666667
+      },
+      "query_marker_add": {
+        "prediction_flip_rate": 0.002,
+        "phishing_rate_before": 0.43066666666666664,
+        "phishing_rate_after": 0.43266666666666664
+      },
+      "subdomain_add": {
+        "prediction_flip_rate": 0.0033333333333333335,
+        "phishing_rate_before": 0.43066666666666664,
+        "phishing_rate_after": 0.42733333333333334
+      },
+      "obfuscation_add": {
+        "prediction_flip_rate": 0.0,
+        "phishing_rate_before": 0.43066666666666664,
+        "phishing_rate_after": 0.43066666666666664
+      }
+    },
+    "interpretation": "Sensitivity-only feature perturbations; not labeled adversarial examples or label-preserving transformations."
+  },
+  "webpage": {
+    "n": 3000,
+    "stressors": {
+      "https_flag_flip": {
+        "prediction_flip_rate": 0.57,
+        "phishing_rate_before": 0.433,
+        "phishing_rate_after": 0.9963333333333333
+      },
+      "query_marker_add": {
+        "prediction_flip_rate": 0.0,
+        "phishing_rate_before": 0.433,
+        "phishing_rate_after": 0.433
+      },
+      "subdomain_add": {
+        "prediction_flip_rate": 0.0006666666666666666,
+        "phishing_rate_before": 0.433,
+        "phishing_rate_after": 0.43233333333333335
+      },
+      "obfuscation_add": {
+        "prediction_flip_rate": 0.0,
+        "phishing_rate_before": 0.433,
+        "phishing_rate_after": 0.433
+      }
+    },
+    "interpretation": "Sensitivity-only feature perturbations; not labeled adversarial examples or label-preserving transformations."
+  }
+}

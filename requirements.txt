@@ -1,0 +1,21 @@
+# Runtime + test dependencies. Versions are the ones the project was developed/tested with (Python 3.12-3.14).
+# scikit-learn MUST stay at 1.10.0: the shipped trained_models/*.joblib files were pickled with that exact version.
+pandas>=3.0
+numpy>=2.5
+scikit-learn==1.10.0
+xgboost>=3.4,<4
+shap>=0.54
+joblib>=1.6
+matplotlib>=3.10
+plotly>=6.0              # Plotly.js is vendored in frontend/js/vendor; the Python package supplies research plots
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.9
+pydantic-settings>=2.5
+python-dotenv>=1.0
+sqlalchemy>=2.0
+psycopg[binary]>=3.2     # PostgreSQL driver (SQLAlchemy URL scheme postgresql+psycopg://)
+httpx>=0.27
+pyjwt>=2.7
+bcrypt>=4.1
+pytest>=8.0

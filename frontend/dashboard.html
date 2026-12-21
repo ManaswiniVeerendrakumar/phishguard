@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · PhishGuard</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><div class="shell"><aside id="side" class="side"></aside><div class="main"><header id="top" class="topbar"></header>
+<main class="page">
+<div class="bento">
+  <section class="tile c5"><h2>Threat level</h2><div id="donut" class="chart" style="min-height:220px"></div><div class="kpis" id="kpis"></div></section>
+  <section class="tile c7"><h2>Live feed<a class="small" href="scan.html" style="text-transform:none;letter-spacing:0">scan →</a></h2><div id="feed" class="feed"></div></section>
+  <section class="tile c7"><h2>Scans · 14 days</h2><div id="time-chart" class="chart"></div></section>
+  <section class="tile c5"><h2>Active cases<a class="small" href="investigations.html" style="text-transform:none;letter-spacing:0">open →</a></h2><div id="invs"></div></section>
+</div>
+</main></div></div>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/vendor/plotly.min.js"></script><script src="js/dashboard.js"></script>
+</body></html>

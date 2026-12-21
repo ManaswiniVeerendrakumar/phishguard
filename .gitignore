@@ -1,0 +1,16 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/*
+!data/raw/.gitkeep
+data/external/*
+!data/external/.gitkeep
+!data/external/trusted_domains.txt
+data/processed/*.db
+data/processed/feedback_review/
+trained_models/*
+!trained_models/**/.gitkeep

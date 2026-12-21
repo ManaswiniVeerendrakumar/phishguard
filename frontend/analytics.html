@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analytics · PhishGuard</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><div class="shell"><aside id="side" class="side"></aside><div class="main"><header id="top" class="topbar"></header>
+<main class="page">
+<div class="bento">
+  <section class="tile c6"><h2>Verdicts by mode</h2><div id="c-modes" class="chart"></div></section>
+  <section class="tile c6"><h2>Risk score spread</h2><div id="c-hist" class="chart"></div></section>
+  <section class="tile c4"><h2>Intel outcomes</h2><div id="c-ti" class="chart"></div></section>
+  <section class="tile c4"><h2>Top flagged hosts</h2><div id="c-hosts" class="chart"></div></section>
+  <section class="tile c4"><h2>Sources</h2><div id="c-src" class="chart"></div></section>
+  <section class="tile c5"><h2>Analyst feedback</h2><div id="fb"></div></section>
+  <section class="tile c7"><h2>Model test scores</h2><div id="metrics"></div><p class="small faint" style="margin:.8rem 0 0">In-dataset scores. Not a live-accuracy guarantee.</p></section>
+</div>
+</main></div></div>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/vendor/plotly.min.js"></script><script src="js/analytics.js"></script>
+</body></html>

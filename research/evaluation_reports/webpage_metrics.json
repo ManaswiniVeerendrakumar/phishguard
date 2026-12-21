@@ -1,0 +1,193 @@
+{
+  "accuracy": 0.9998929817426853,
+  "precision_phishing": 1.0,
+  "recall_phishing": 0.9997474492372967,
+  "f1_phishing": 0.9998737086711627,
+  "precision_legitimate": 0.9998143196672609,
+  "recall_legitimate": 1.0,
+  "roc_auc": 0.999998525387962,
+  "pr_auc_phishing": 0.9999980335259266,
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.0002525507627033034,
+  "confusion_matrix_labels_0_1": [
+    [
+      19793,
+      5
+    ],
+    [
+      0,
+      26923
+    ]
+  ],
+  "classification_report": {
+    "phishing(0)": {
+      "precision": 1.0,
+      "recall": 0.9997474492372967,
+      "f1-score": 0.9998737086711627,
+      "support": 19798.0
+    },
+    "legitimate(1)": {
+      "precision": 0.9998143196672609,
+      "recall": 1.0,
+      "f1-score": 0.9999071512135337,
+      "support": 26923.0
+    },
+    "accuracy": 0.9998929817426853,
+    "macro avg": {
+      "precision": 0.9999071598336304,
+      "recall": 0.9998737246186484,
+      "f1-score": 0.9998904299423481,
+      "support": 46721.0
+    },
+    "weighted avg": {
+      "precision": 0.999893001613871,
+      "recall": 0.9998929817426853,
+      "f1-score": 0.999892979953204,
+      "support": 46721.0
+    }
+  },
+  "selected_threshold_validation_phishing_f1": 0.69,
+  "threshold_metrics": {
+    "0.05": 0.9993429365681071,
+    "0.15": 0.9996968472109944,
+    "0.25": 0.9997726526384925,
+    "0.35": 0.9998484465774186,
+    "0.45": 0.9998737086711627,
+    "0.55": 0.9998737086711627,
+    "0.65": 0.99989897459211,
+    "0.75": 0.9998989796949187,
+    "0.85": 0.9996465182043125,
+    "0.95": 0.9992932862190813
+  },
+  "threshold_metrics_description": "Held-out phishing F1 at thresholds 0.05, 0.15, ..., 0.95",
+  "cross_validation": {
+    "phishing_pr_auc_folds": [
+      0.9999971339063478,
+      0.9999999904050831,
+      0.9999999009509217
+    ],
+    "mean": 0.9999990084207843,
+    "std": 1.325984864416126e-06,
+    "grouping": "domain"
+  },
+  "model_comparison_validation": {
+    "RandomForest": {
+      "candidates": [
+        {
+          "validation_phishing_pr_auc": 0.9999993386602083,
+          "parameters": {
+            "n_estimators": 120,
+            "min_samples_leaf": 1,
+            "class_weight": "balanced"
+          }
+        },
+        {
+          "validation_phishing_pr_auc": 0.9999991971428525,
+          "parameters": {
+            "n_estimators": 120,
+            "min_samples_leaf": 3,
+            "class_weight": "balanced"
+          }
+        }
+      ]
+    },
+    "XGBoost": {
+      "candidates": [
+        {
+          "validation_phishing_pr_auc": 0.9999997384633659,
+          "parameters": {
+            "n_estimators": 120,
+            "max_depth": 4,
+            "learning_rate": 0.08
+          }
+        },
+        {
+          "validation_phishing_pr_auc": 0.9999995081278179,
+          "parameters": {
+            "n_estimators": 120,
+            "max_depth": 6,
+            "learning_rate": 0.08
+          }
+        }
+      ]
+    },
+    "LogisticRegression": {
+      "candidates": [
+        {
+          "validation_phishing_pr_auc": 0.9999946780843472,
+          "parameters": {
+            "C": 0.25,
+            "class_weight": "balanced"
+          }
+        },
+        {
+          "validation_phishing_pr_auc": 0.9999979921885165,
+          "parameters": {
+            "C": 2.0,
+            "class_weight": "balanced"
+          }
+        }
+      ]
+    },
+    "selected_parameters": {
+      "n_estimators": 120,
+      "max_depth": 4,
+      "learning_rate": 0.08
+    }
+  },
+  "selected_model": "XGBoost",
+  "test_rows": 46721,
+  "train_rows": 189074,
+  "features": [
+    "URLLength",
+    "DomainLength",
+    "IsDomainIP",
+    "TLDLength",
+    "NoOfSubDomain",
+    "HasObfuscation",
+    "NoOfObfuscatedChar",
+    "ObfuscationRatio",
+    "NoOfLettersInURL",
+    "LetterRatioInURL",
+    "NoOfDegitsInURL",
+    "DegitRatioInURL",
+    "NoOfEqualsInURL",
+    "NoOfQMarkInURL",
+    "NoOfAmpersandInURL",
+    "NoOfOtherSpecialCharsInURL",
+    "SpacialCharRatioInURL",
+    "IsHTTPS",
+    "LineOfCode",
+    "LargestLineLength",
+    "HasTitle",
+    "DomainTitleMatchScore",
+    "URLTitleMatchScore",
+    "HasFavicon",
+    "Robots",
+    "IsResponsive",
+    "NoOfURLRedirect",
+    "NoOfSelfRedirect",
+    "HasDescription",
+    "NoOfPopup",
+    "NoOfiFrame",
+    "HasExternalFormSubmit",
+    "HasSocialNet",
+    "HasSubmitButton",
+    "HasHiddenFields",
+    "HasPasswordField",
+    "Bank",
+    "Pay",
+    "Crypto",
+    "HasCopyrightInfo",
+    "NoOfImage",
+    "NoOfCSS",
+    "NoOfJS",
+    "NoOfSelfRef",
+    "NoOfEmptyRef",
+    "NoOfExternalRef"
+  ],
+  "label_mapping": {
+    "0": "phishing",
+    "1": "legitimate"
+  }
+}

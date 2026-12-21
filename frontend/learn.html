@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide · PhishGuard</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="pub">
+<nav id="pnav" class="pnav"></nav>
+<main class="wrap">
+<section class="lhero"><span class="eyebrow reveal"><i data-icon="book" data-size="14"></i>Guide</span><h1 class="reveal" style="--d:.08s">How it <span class="grad">works.</span></h1></section>
+<section class="lp-sec" style="padding-top:2rem"><div class="steps">
+  <div class="st reveal"><div class="n"><i data-icon="shield" data-size="24"></i></div><details><summary><span>1 · Validate<small>Safe input only</small></span><i class="chev" data-icon="chevron-down" data-size="18"></i></summary><div class="dbody"><ul><li>Only public http(s) links.</li><li>Internal addresses are refused.</li><li>The link is read as text, never opened.</li></ul></div></details></div>
+  <div class="st reveal"><div class="n"><i data-icon="search" data-size="24"></i></div><details><summary><span>2 · Measure<small>URL turned into numbers</small></span><i class="chev" data-icon="chevron-down" data-size="18"></i></summary><div class="dbody"><ul><li>Length, digits, subdomains, HTTPS…</li><li>Page mode adds forms, passwords, iframes.</li></ul></div></details></div>
+  <div class="st reveal"><div class="n"><i data-icon="cpu" data-size="24"></i></div><details><summary><span>3 · Predict &amp; explain<small>Verdict plus reasons</small></span><i class="chev" data-icon="chevron-down" data-size="18"></i></summary><div class="dbody"><ul><li>Model outputs a phishing probability.</li><li>SHAP shows which features pushed it.</li><li>Confidence is not accuracy.</li></ul></div></details></div>
+  <div class="st reveal"><div class="n"><i data-icon="radar" data-size="24"></i></div><details><summary><span>4 · Threat intel<small>Already reported?</small></span><i class="chev" data-icon="chevron-down" data-size="18"></i></summary><div class="dbody"><ul><li>PhishTank and URLhaus lookups.</li><li>Match, no match, or unavailable.</li><li>No match does not mean safe.</li></ul></div></details></div>
+  <div class="st reveal"><div class="n"><i data-icon="target" data-size="24"></i></div><details><summary><span>5 · Risk level<small>Evidence, scored</small></span><i class="chev" data-icon="chevron-down" data-size="18"></i></summary><div class="dbody"><ul><li>Each source adds visible points (0-100).</li><li>Critical needs two kinds of evidence.</li></ul></div></details></div>
+</div></section>
+<section class="lp-sec"><h2 class="sec-t c reveal">Two <span class="grad">modes.</span></h2>
+  <div class="pair"><div class="tile reveal"><h3>URL-only</h3><ul><li><i data-icon="check" data-size="16"></i>Works from a link</li><li><i data-icon="check" data-size="16"></i>Used by the extension</li><li class="no"><i data-icon="x" data-size="16"></i>Can't see the page</li></ul></div>
+  <div class="tile reveal" style="--d:.1s"><h3>Webpage-enriched</h3><ul><li><i data-icon="check" data-size="16"></i>Adds page clues</li><li><i data-icon="check" data-size="16"></i>You supply the page</li><li class="no"><i data-icon="x" data-size="16"></i>Some measures are imputed</li></ul></div></div></section>
+<section class="lp-sec"><h2 class="sec-t c reveal">Risk <span class="grad">levels.</span></h2>
+  <div class="bento"><div class="tile c3 reveal"><h3 style="color:#3ddc97">Low</h3><div class="mono muted">0 – 24</div></div><div class="tile c3 reveal" style="--d:.06s"><h3 style="color:#f5b942">Medium</h3><div class="mono muted">25 – 49</div></div><div class="tile c3 reveal" style="--d:.12s"><h3 style="color:#ff7a3d">High</h3><div class="mono muted">50 – 74</div></div><div class="tile c3 reveal" style="--d:.18s"><h3 style="color:#ff3347">Critical</h3><div class="mono muted">75 – 100</div></div></div></section>
+<section class="lp-sec"><h2 class="sec-t c reveal">Good to <span class="grad">know.</span></h2>
+  <div class="faq">
+   <details class="reveal"><summary><i data-icon="alert" data-size="18"></i>Why is a real site sometimes flagged?<i class="chev" data-icon="chevron-down" data-size="18"></i></summary><div class="dbody">Training data only has <code>https://www.&lt;domain&gt;</code> as legitimate. Other shapes can be over-flagged, so AI-only evidence there is capped at Medium.</div></details>
+   <details class="reveal"><summary><i data-icon="chart" data-size="18"></i>Is 99% accuracy real?<i class="chev" data-icon="chevron-down" data-size="18"></i></summary><div class="dbody">It is accuracy on the same dataset, not on all real links.</div></details>
+   <details class="reveal"><summary><i data-icon="globe" data-size="18"></i>Does it open the link?<i class="chev" data-icon="chevron-down" data-size="18"></i></summary><div class="dbody">No. Links are analysed as text.</div></details>
+   <details class="reveal"><summary><i data-icon="users" data-size="18"></i>Does it learn from analysts?<i class="chev" data-icon="chevron-down" data-size="18"></i></summary><div class="dbody">Only after an admin approves feedback. Nothing retrains automatically.</div></details>
+  </div></section>
+<section class="lp-sec"><div class="cta reveal"><h2>Try it.</h2><a class="btn primary lg" href="scan.html"><i data-icon="scan" data-size="20"></i>Scan a URL</a></div></section>
+</main><footer class="foot">PhishGuard · academic prototype</footer>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/learn.js"></script>
+</body></html>

@@ -1,0 +1,165 @@
+{
+  "accuracy": 0.9970891034010402,
+  "precision_phishing": 0.9982767359351242,
+  "recall_phishing": 0.9948479644408527,
+  "f1_phishing": 0.9965594009309856,
+  "precision_legitimate": 0.9962209625430699,
+  "recall_legitimate": 0.9987371392489692,
+  "roc_auc": 0.9988502838292352,
+  "pr_auc_phishing": 0.9991048560075977,
+  "false_positive_rate": 0.0012628607510307172,
+  "false_negative_rate": 0.005152035559147388,
+  "confusion_matrix_labels_0_1": [
+    [
+      19696,
+      102
+    ],
+    [
+      34,
+      26889
+    ]
+  ],
+  "classification_report": {
+    "phishing(0)": {
+      "precision": 0.9982767359351242,
+      "recall": 0.9948479644408527,
+      "f1-score": 0.9965594009309856,
+      "support": 19798.0
+    },
+    "legitimate(1)": {
+      "precision": 0.9962209625430699,
+      "recall": 0.9987371392489692,
+      "f1-score": 0.9974774641095078,
+      "support": 26923.0
+    },
+    "accuracy": 0.9970891034010402,
+    "macro avg": {
+      "precision": 0.9972488492390971,
+      "recall": 0.996792551844911,
+      "f1-score": 0.9970184325202467,
+      "support": 46721.0
+    },
+    "weighted avg": {
+      "precision": 0.9970920954729279,
+      "recall": 0.9970891034010402,
+      "f1-score": 0.9970884353042943,
+      "support": 46721.0
+    }
+  },
+  "selected_threshold_validation_phishing_f1": 0.35999999999999993,
+  "threshold_metrics": {
+    "0.05": 0.9908766564729867,
+    "0.15": 0.995179133258906,
+    "0.25": 0.9961476074614761,
+    "0.35": 0.9965560901494049,
+    "0.45": 0.9965839216579366,
+    "0.55": 0.9964850170691617,
+    "0.65": 0.9959835299466997,
+    "0.75": 0.9950803542144966,
+    "0.85": 0.9925065379199356,
+    "0.95": 0.9845662851871244
+  },
+  "threshold_metrics_description": "Held-out phishing F1 at thresholds 0.05, 0.15, ..., 0.95",
+  "cross_validation": {
+    "phishing_pr_auc_folds": [
+      0.9986606246991353,
+      0.998736180002784,
+      0.9988223718965397
+    ],
+    "mean": 0.9987397255328196,
+    "std": 6.608059248355602e-05,
+    "grouping": "domain"
+  },
+  "model_comparison_validation": {
+    "RandomForest": {
+      "candidates": [
+        {
+          "validation_phishing_pr_auc": 0.9991036446360572,
+          "parameters": {
+            "n_estimators": 120,
+            "min_samples_leaf": 1,
+            "class_weight": "balanced"
+          }
+        },
+        {
+          "validation_phishing_pr_auc": 0.9992108275811435,
+          "parameters": {
+            "n_estimators": 120,
+            "min_samples_leaf": 3,
+            "class_weight": "balanced"
+          }
+        }
+      ]
+    },
+    "XGBoost": {
+      "candidates": [
+        {
+          "validation_phishing_pr_auc": 0.9990902843951925,
+          "parameters": {
+            "n_estimators": 120,
+            "max_depth": 4,
+            "learning_rate": 0.08
+          }
+        },
+        {
+          "validation_phishing_pr_auc": 0.9991494506204184,
+          "parameters": {
+            "n_estimators": 120,
+            "max_depth": 6,
+            "learning_rate": 0.08
+          }
+        }
+      ]
+    },
+    "LogisticRegression": {
+      "candidates": [
+        {
+          "validation_phishing_pr_auc": 0.9988755141553414,
+          "parameters": {
+            "C": 0.25,
+            "class_weight": "balanced"
+          }
+        },
+        {
+          "validation_phishing_pr_auc": 0.9991126211892196,
+          "parameters": {
+            "C": 2.0,
+            "class_weight": "balanced"
+          }
+        }
+      ]
+    },
+    "selected_parameters": {
+      "n_estimators": 120,
+      "min_samples_leaf": 3,
+      "class_weight": "balanced"
+    }
+  },
+  "selected_model": "RandomForest",
+  "test_rows": 46721,
+  "train_rows": 189074,
+  "features": [
+    "URLLength",
+    "DomainLength",
+    "IsDomainIP",
+    "TLDLength",
+    "NoOfSubDomain",
+    "HasObfuscation",
+    "NoOfObfuscatedChar",
+    "ObfuscationRatio",
+    "NoOfLettersInURL",
+    "LetterRatioInURL",
+    "NoOfDegitsInURL",
+    "DegitRatioInURL",
+    "NoOfEqualsInURL",
+    "NoOfQMarkInURL",
+    "NoOfAmpersandInURL",
+    "NoOfOtherSpecialCharsInURL",
+    "SpacialCharRatioInURL",
+    "IsHTTPS"
+  ],
+  "label_mapping": {
+    "0": "phishing",
+    "1": "legitimate"
+  }
+}

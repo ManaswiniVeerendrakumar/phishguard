@@ -1,0 +1,96 @@
+{
+  "url_shape_coverage": {
+    "legitimate": {
+      "rows": 134850,
+      "https": 1.0,
+      "host_starts_with_www": 1.0,
+      "has_path": 0.0,
+      "has_query": 0.0,
+      "shape_https_www_root": 1.0
+    },
+    "phishing": {
+      "rows": 100945,
+      "https": 0.4874,
+      "host_starts_with_www": 0.4135,
+      "has_path": 0.272,
+      "has_query": 0.0602,
+      "shape_https_www_root": 0.0104
+    }
+  },
+  "extractor_vs_dataset_exact_match_rate": {
+    "URLLength": 0.242,
+    "DomainLength": 1.0,
+    "IsDomainIP": 1.0,
+    "TLDLength": 1.0,
+    "NoOfSubDomain": 0.714,
+    "HasObfuscation": 0.996,
+    "NoOfObfuscatedChar": 0.994,
+    "ObfuscationRatio": 0.994,
+    "NoOfLettersInURL": 0.311,
+    "LetterRatioInURL": 0.24,
+    "NoOfDegitsInURL": 0.995,
+    "DegitRatioInURL": 0.909,
+    "NoOfEqualsInURL": 0.999,
+    "NoOfQMarkInURL": 1.0,
+    "NoOfAmpersandInURL": 0.983,
+    "NoOfOtherSpecialCharsInURL": 0.901,
+    "SpacialCharRatioInURL": 0.401,
+    "IsHTTPS": 0.997
+  },
+  "end_to_end": {
+    "raw_url_through_extractor": {
+      "accuracy": 0.9971,
+      "legit_recall": 0.9998,
+      "phishing_recall": 0.9945
+    },
+    "dataset_precomputed_columns": {
+      "accuracy": 0.9954,
+      "legit_recall": 0.9998,
+      "phishing_recall": 0.991
+    },
+    "note": "Sample of 4000 phishing + 4000 legitimate rows; includes rows seen in training, so this checks extractor skew, not generalisation."
+  },
+  "real_world_sanity_urls": [
+    {
+      "url": "https://www.google.com",
+      "phishing_probability": 0.002,
+      "predicted": "legitimate"
+    },
+    {
+      "url": "https://google.com",
+      "phishing_probability": 0.961,
+      "predicted": "phishing"
+    },
+    {
+      "url": "https://github.com/anthropics",
+      "phishing_probability": 0.992,
+      "predicted": "phishing"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Phishing",
+      "phishing_probability": 1.0,
+      "predicted": "phishing"
+    },
+    {
+      "url": "https://www.amazon.in/gp/cart/view.html",
+      "phishing_probability": 0.939,
+      "predicted": "phishing"
+    },
+    {
+      "url": "https://www.wikipedia.org",
+      "phishing_probability": 0.004,
+      "predicted": "legitimate"
+    },
+    {
+      "url": "http://paypa1-secure-update.tk/login",
+      "phishing_probability": 1.0,
+      "predicted": "phishing"
+    },
+    {
+      "url": "https://secure-login-paypal.verify-account.xyz/signin?id=123",
+      "phishing_probability": 1.0,
+      "predicted": "phishing"
+    }
+  ],
+  "conclusion": "Every legitimate training row is an https://www.<domain> root URL, so the URL-only model cannot have learned that genuine sites also appear without 'www', over http, or with paths. The extractor is consistent with the dataset (end-to-end accuracy matches), but verdicts on other URL shapes are not validated. The risk engine therefore caps ML-only evidence for such URLs (risk_engine/evidence_fusion.py)."
+}
